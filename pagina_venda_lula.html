@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-book Documental: Lula - Declarações, Gafes e Controvérsias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #991b1b;
+            --primary-accent: #7f1d1d;
+            --accent: #d97706;
+            --cta-green: #16a34a;
+            --cta-hover: #15803d;
+            --bg-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Announcement Bar */
+        .top-bar {
+            background: #b91c1c;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .badge-tag {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.2);
+            color: #fbbf24;
+            border: 1px solid #d97706;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #f87171;
+        }
+
+        .hero p.subtitle {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 780px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Price Box Hero */
+        .hero-price-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 500px;
+            margin: 0 auto 30px auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .current-price {
+            font-size: 42px;
+            font-weight: 800;
+            color: #4ade80;
+            margin: 5px 0;
+        }
+
+        .price-note {
+            font-size: 13px;
+            color: #fca5a5;
+            font-weight: 600;
+        }
+
+        /* CTA Button */
+        .btn-cta {
+            display: inline-block;
+            width: 100%;
+            max-width: 450px;
+            background: var(--cta-green);
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 800;
+            text-align: center;
+            padding: 18px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cta:hover {
+            background: var(--cta-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(22, 163, 74, 0.5);
+        }
+
+        .secure-checkout-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 12px;
+        }
+
+        /* Section Layouts */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Benefits Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Syllabus Section */
+        .syllabus-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 24px;
+        }
+
+        .syllabus-header {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 18px 24px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .syllabus-content {
+            padding: 24px;
+        }
+
+        .syllabus-list {
+            list-style: none;
+        }
+
+        .syllabus-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 14px;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .syllabus-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--cta-green);
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        /* Offer Box Section */
+        .offer-section {
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            margin: 40px 0;
+        }
+
+        .offer-section h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .price-comparison {
+            margin: 25px 0;
+        }
+
+        .price-comparison .price-old {
+            font-size: 20px;
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .price-comparison .price-new {
+            font-size: 52px;
+            font-weight: 800;
+            color: #4ade80;
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+
+        .price-comparison .price-next {
+            font-size: 15px;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* Guarantee Box */
+        .guarantee {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 40px;
+        }
+
+        .guarantee-icon {
+            font-size: 48px;
+            flex-shrink: 0;
+        }
+
+        .guarantee-text h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #166534;
+            margin-bottom: 6px;
+        }
+
+        .guarantee-text p {
+            font-size: 14px;
+            color: #15803d;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            padding: 20px;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .hero p.subtitle { font-size: 15px; }
+            .current-price { font-size: 34px; }
+            .price-comparison .price-new { font-size: 42px; }
+            .guarantee { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        ⚡ ATENÇÃO: PREÇO PROMOCIONAL DE LOTE 1 (R$ 19,90) POR TEMPO LIMITADO!
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge-tag">🌐 E-book Documental Isento</span>
+            <h1>As Falas, Gafes e Controvérsias de <span>Lula</span> no Contexto Real</h1>
+            <p class="subtitle">Entenda o impacto geopolítico e interno das declarações de Luiz Inácio Lula da Silva com registros oficiais, áudios transcritos e contextualização histórica completa.</p>
+            
+            <div class="hero-price-box">
+                <div class="current-price">R$ 19,90</div>
+                <div class="price-note">⚠️ O preço subirá para R$ 39,90 no Lote 2</div>
+            </div>
+
+            <a href="SEU_LINK_DE_CHECKOUT_AQUI" class="btn-cta">
+                Garantir Meu E-book por R$ 19,90
+            </a>
+            <div class="secure-checkout-text">🔒 Acesso imediato em PDF • Download seguro e instantâneo</div>
+        </div>
+    </section>
+
+    <section class="section container">
+        <h2 class="section-title">Por que você precisa deste e-book?</h2>
+        <p class="section-subtitle">Declarações políticas fora de contexto geram desinformação. Este e-book resgata a íntegra e os bastidores das falas mais marcantes do presidente.</p>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>Impacto Internacional</h3>
+                <p>Veja como frases sobre Gaza, Ucrânia e escravidão repercutiram em embaixadas e veículos internacionais de imprensa.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📜</div>
+                <h3>Transcrição Fiel</h3>
+                <p>Citações mantidas exatamente como ditas em discursos improvisados, coletivas e entrevistas registradas.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔎</div>
+                <h3>Análise sem Viés</h3>
+                <p>Análise séria que separa o improviso da intenção política, fornecendo elementos para sua própria avaliação.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container" style="background: #ffffff; border-radius: 16px; padding: 40px; border: 1px solid var(--border-color);">
+        <h2 class="section-title">O que você vai encontrar dentro do E-book</h2>
+        <p class="section-subtitle">Confira o sumário detalhado do conteúdo documental:</p>
+
+        <div class="syllabus-box">
+            <div class="syllabus-header">Capítulo 1 — Polêmicas Internacionais e Diplomacia</div>
+            <div class="syllabus-content">
+                <ul class="syllabus-list">
+                    <li><strong>Gaza, Israel e Hitler:</strong> A declaração na Etiópia, a crise diplomática e o título de 'persona non grata'.</li>
+                    <li><strong>Guerra da Ucrânia:</strong> As responsabilidades atribuídas a Putin, Zelensky, EUA e União Europeia.</li>
+                    <li><strong>O desencontro no G7:</strong> Os bastidores do cancelamento da reunião bilateral com Volodymyr Zelensky.</li>
+                    <li><strong>Gratidão pela escravidão:</strong> O discurso em Cabo Verde e as repercussões da escolha das palavras.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="syllabus-box">
+            <div class="syllabus-header">Capítulo 2 — Economia, Sociedade e Declarações Internas</div>
+            <div class="syllabus-content">
+                <ul class="syllabus-list">
+                    <li><strong>Coronavírus como 'monstro':</strong> A declaração de 2020 durante a pandemia e os pedidos de desculpas.</li>
+                    <li><strong>Democracia Relativa:</strong> As reflexões sobre a Venezuela e a reação no cenário político nacional.</li>
+                    <li><strong>Ataques ao Banco Central:</strong> Os embates públicos sobre a taxa Selic, metas de inflação e Roberto Campos Neto.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="syllabus-box">
+            <div class="syllabus-header">Capítulo 3 — Registros Históricos Emblemáticos</div>
+            <div class="syllabus-content">
+                <ul class="syllabus-list">
+                    <li><strong>Frase sobre Pelotas (2000):</strong> O episódio do microfone aberto e o uso eleitoral por adversários.</li>
+                    <li><strong>Tribunal Penal Internacional:</strong> A declaração "nem sabia da existência" durante o G20 na Índia.</li>
+                    <li><strong>Depoimentos da Lava Jato:</strong> Os encontros, agendas e respostas marcantes diante do juiz Sergio Moro.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="offer-section">
+            <h2>GARANTA SUA CÓPIA COM 75% DE DESCONTO</h2>
+            <p style="color: #cbd5e1;">Receba o arquivo PDF completo diretamente no seu e-mail ou WhatsApp logo após a confirmação.</p>
+
+            <div class="price-comparison">
+                <div class="price-new">R$ 19,90</div>
+                <div class="price-next">⚠️ Próximo Lote: R$ 39,90</div>
+            </div>
+
+            <a href="SEU_LINK_DE_CHECKOUT_AQUI" class="btn-cta">
+                QUERO COMPRAR POR R$ 19,90 AGORA
+            </a>
+
+            <div class="guarantee">
+                <div class="guarantee-icon">🛡️</div>
+                <div class="guarantee-text">
+                    <h4>Garantia Incondicional de 7 Dias</h4>
+                    <p>Se por qualquer motivo você achar que o e-book não atendeu às suas expectativas, basta solicitar o reembolso que devolveremos 100% do seu dinheiro sem perguntas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container">
+        <h2 class="section-title">Perguntas Frequentes (FAQ)</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">Como vou receber o e-book?</div>
+            <div class="faq-answer">O envio é 100% digital e automático. Logo após a confirmação do pagamento, você receberá o link para baixar o arquivo PDF em seu e-mail ou tela de confirmação.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">O material é de oposição ou a favor do governo?</div>
+            <div class="faq-answer">Trata-se de um registro estritamente documental. O material não traz opiniões pessoais, apenas reconstrói os fatos, transcrições e contextos reportados pela imprensa e documentos oficiais.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Quais são as formas de pagamento aceitas?</div>
+            <div class="faq-answer">Aceitamos PIX, Cartão de Crédito e Boleto Bancário. O pagamento via PIX libera o acesso imediatamente.</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 E-book Documental - Todos os direitos reservados.</p>
+        <p>Aviso: Este material possui finalidade estritamente informativa e pedagógica.</p>
+    </footer>
+
+</body>
+</html>
